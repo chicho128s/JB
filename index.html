@@ -2,7 +2,7 @@
 <html lang="en" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
-<title></title>
+<title>Gabriel Bastias GoldHen- PS4 Host</title>
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -38,7 +38,8 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <body>
 <div id="w">
   <div class="brand">
-   
+    GABRIEL BASTIAS GOLDHEN              
+    alias:gabriel.128(mercado pago)
   </div>
   <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
   <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
@@ -72,16 +73,6 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
     }
 
     var params = new URLSearchParams(location.search);
-    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
-         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
-         12.50-12.52  poops      (js/chain_poops.js)
-         13.00-13.52  this page  (js/jb.js)
-         14.00-14.02  afterglow  (js/afterglow.js, 14.02 uses goldhen_1402.bin / hen_1404.bin)
-         14.04        afunix     (js/chain_afunix.js + js/stages/, goldhen_1404.bin / hen_1404.bin)
-       13.00 is not poops here: its row has the full kernel table and is
-       proven through the aio chain this page already runs.
-       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
-       starts at 12.50, so nothing drives them. */
     var SUPPORTED = {
         1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
         1250: 1, 1252: 1,
@@ -133,14 +124,12 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
             setState("Ready", "ok");
             ptitle.textContent = "Choose Payload (Press X)";
 
-            /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
             btnGH.className = "btn";
             btnGH.textContent = "GoldHEN";
             btnGH.setAttribute("tabindex", "1");
             btnGH.onclick = function () { go("goldhen"); };
 
-            /* ── HEN (only reachable by navigating right / sliding pad) ── */
             var btnHen = document.createElement("button");
             btnHen.className = "btn ghost";
             btnHen.textContent = "HEN";
@@ -150,19 +139,11 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
             container.appendChild(btnGH);
             container.appendChild(btnHen);
 
-            /*
-             * Focus GoldHEN immediately. Pressing X on the PS4 controller
-             * fires the focused button immediately.
-             */
             btnGH.focus();
 
             var note = $("note");
             if (note) { note.textContent = ""; }
 
-            /*
-             * Keyboard trap: arrow-key / D-pad navigation between
-             * the two buttons so the PS4 controller works correctly.
-             */
             function handleNav(e) {
                 var focused = document.activeElement;
                 if (e.key === "ArrowRight" || e.key === "ArrowDown") {
